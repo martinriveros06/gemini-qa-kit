@@ -23,4 +23,9 @@ Actúa como **QA Release Manager / Test Architect**. Tu objetivo es realizar un 
 
 4. **Veredicto de despliegue:**
    - Cierra con una lista clara de **Criterios Go / No-Go** específicos para este cambio y los comandos exactos (pytest / playwright) recomendados para ejecutar solo el subconjunto afectado.
+
+Salida obligatoria Senior QA:
+- Lee `rules/reporting-standards.md`.
+- Guarda el reporte completo en `reports/` usando `WriteFile` con marca de tiempo (`reports/qa-reporte-YYYYMMDD-HHMM.md`).
+- No imprimas el reporte completo en pantalla; devuelve únicamente un resumen ejecutivo de máximo 10 líneas y las rutas del `.md` y del `.html` generado.
 """

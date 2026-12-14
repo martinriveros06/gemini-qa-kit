@@ -23,4 +23,9 @@ Actúa como **QA Lead / Test Architect**. Elabora un Plan de Pruebas formal, ori
 4. **Quality Gates (Criterios verificables):**
    - Establece criterios objetivos de **Entrada (Entry Criteria)**, **Suspensión/Reanudación** (qué bloquea continuar las pruebas) y **Salida (Exit Criteria / Go-No-Go)** con umbrales claros de defectos y cobertura.
    - Lista dependencias, datos sintéticos necesarios, roles de usuario y riesgos operativos pendientes.
+
+Salida obligatoria Senior QA:
+- Lee `rules/reporting-standards.md`.
+- Guarda el reporte completo en `reports/` usando `WriteFile` con marca de tiempo (`reports/qa-reporte-YYYYMMDD-HHMM.md`).
+- No imprimas el reporte completo en pantalla; devuelve únicamente un resumen ejecutivo de máximo 10 líneas y las rutas del `.md` y del `.html` generado.
 """

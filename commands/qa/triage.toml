@@ -24,4 +24,9 @@ Actúa como **Principal QA Automation & Triage Engineer**. Analiza los resultado
    - **Tabla de Triage:** `Test / Suite` | `Categoría` | `Código Flaky (si aplica)` | `Confianza (Alta/Media/Baja)` | `Causa raíz técnica` | `Acción inmediata`.
    - **Diagnóstico detallado:** Para cada fallo relevante, explica qué línea, petición o estado provocó el error y entrega la corrección concreta (o el borrador de bug).
    - **Actualización de memoria:** Si detectas un patrón intermitente nuevo o recurrente, redacta al final el bloque listo para agregar a `memory/flaky-patterns.md`.
+
+Salida obligatoria Senior QA:
+- Lee `rules/reporting-standards.md`.
+- Guarda el reporte completo en `reports/` usando `WriteFile` con marca de tiempo (`reports/qa-reporte-YYYYMMDD-HHMM.md`).
+- No imprimas el reporte completo en pantalla; devuelve únicamente un resumen ejecutivo de máximo 10 líneas y las rutas del `.md` y del `.html` generado.
 """

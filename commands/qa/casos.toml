@@ -27,4 +27,9 @@ Actúa como **Staff QA Architect**. Tu tarea es diseñar una cobertura de prueba
    - Usa IDs correlativos (`TC-001`, `TC-002`, ...) indicando **Tipo**, **Prioridad basada en riesgo (P0-P3)**, **Precondiciones**, **Pasos atómicos**, **Datos exactos de prueba**, **Resultado esperado verificable** y **Candidato a automatización** (Unidad, API o E2E).
    - Incluye al final los escenarios principales redactados en **Gherkin limpio (BDD)** listos para Cucumber/Behave/Playwright-BDD.
    - Prohibido usar datos genéricos como `"dato inválido"` sin especificar el valor concreto de entrada.
+
+Salida obligatoria Senior QA:
+- Lee `rules/reporting-standards.md`.
+- Guarda el reporte completo en `reports/` usando `WriteFile` con marca de tiempo (`reports/qa-reporte-YYYYMMDD-HHMM.md`).
+- No imprimas el reporte completo en pantalla; devuelve únicamente un resumen ejecutivo de máximo 10 líneas y las rutas del `.md` y del `.html` generado.
 """

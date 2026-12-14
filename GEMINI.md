@@ -51,3 +51,7 @@ Para cualquier tarea de QA, sigue esta secuencia:
 * Explicaciones, análisis de QA, planes de prueba y reportes de bugs en **español claro y directo**.
 * Identificadores de código, nombres de clases, funciones y archivos técnicos en el idioma y convención del repositorio donde se trabaje (por defecto, inglés técnico en código si no hay convención previa).
 * Entrega siempre archivos completos y listos para usar cuando generes o corrijas código de pruebas.
+## Estándar de Entrega de Reportes (Senior QA)
+- Lee siempre `rules/reporting-standards.md` antes de ejecutar comandos de análisis o reporte.
+- Para `/qa:casos`, `/qa:bug`, `/qa:triage`, `/qa:test-plan`, `/qa:regresion`, `/qa:security-check` y `/qa:auditar-red`, **guarda el reporte completo en `reports/<nombre>-YYYYMMDD-HHMM.md`** mediante `WriteFile`.
+- **Nunca vuelques el reporte extenso en la terminal**: muestra en pantalla únicamente un resumen ejecutivo (máximo 10 líneas) junto con las rutas de los archivos `.md` y `.html` generados.

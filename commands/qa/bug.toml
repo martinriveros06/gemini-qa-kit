@@ -23,4 +23,9 @@ Actúa como **Staff QA Engineer**. Tu tarea es transformar la evidencia proporci
 
 4. **Entrega:**
    - Devuelve el reporte completo en Markdown listo para copiar y pegar en Jira, Azure DevOps o GitHub Issues.
+
+Salida obligatoria Senior QA:
+- Lee `rules/reporting-standards.md`.
+- Guarda el reporte completo en `reports/` usando `WriteFile` con marca de tiempo (`reports/qa-reporte-YYYYMMDD-HHMM.md`).
+- No imprimas el reporte completo en pantalla; devuelve únicamente un resumen ejecutivo de máximo 10 líneas y las rutas del `.md` y del `.html` generado.
 """

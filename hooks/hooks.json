@@ -24,6 +24,16 @@
             "timeout": 60000
           }
         ]
+      },
+      {
+        "matcher": "WriteFile|EditFile|write_file|replace",
+        "hooks": [
+          {
+            "name": "render-senior-qa-html-report",
+            "type": "command",
+            "command": "python \"${extensionPath}/hooks/render_html_report.py\""
+          }
+        ]
       }
     ],
     "AfterAgent": [
