@@ -46,6 +46,7 @@ class TestKitStructure(unittest.TestCase):
     def test_all_qa_commands_are_valid_toml(self) -> None:
         expected = {
             "api-tests.toml",
+            "auditar-red.toml",
             "bug.toml",
             "casos.toml",
             "e2e.toml",

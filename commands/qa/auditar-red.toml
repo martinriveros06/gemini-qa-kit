@@ -1,0 +1,20 @@
+description = "Audita errores HTTP (4xx/5xx) y fallos de consola capturados en segundo plano durante pruebas E2E o navegación, detectando falsos positivos de UI y generando reportes de bug."
+
+prompt = """
+Actúa como Principal QA Automation & Reliability Engineer.
+
+Objetivo: Auditar los errores de red (HTTP 4xx/5xx) y errores de consola ocurridos en segundo plano durante una ejecución de pruebas o sesión de navegación, detectando casos donde la interfaz aparenta éxito pero el backend falló silenciosamente.
+
+Pasos obligatorios:
+1. Lee `rules/api-standards.md`, `rules/manual-qa-standards.md` y `templates/bug-report.md`.
+2. Revisa la evidencia proporcionada por el usuario o busca archivos `reports/network*.json` en el workspace actual si existen. Si hay servidores MCP de navegador activos (`playwright` o `chrome-devtools`) y el usuario entregó una URL de QA/Staging, inspecciona la red y consola en vivo respetando estrictamente `rules/api-standards.md` y sin tocar nunca entornos de producción.
+3. Filtra ruido irrelevante (como `favicon.ico` o bloqueos de trackers externos de terceros) y agrupa los hallazgos reales por `método + endpoint + código HTTP`.
+4. Para cada endpoint fallido (`400`, `401`, `403`, `404`, `409`, `422`, `500`, `502`, `503`, `504`):
+   - Indica qué flujo o prueba disparó la petición.
+   - Señala si hubo falso positivo en UI (ej. toast de éxito mientras la petición devolvió `404` o `500`).
+   - Clasifica causa probable (`PRODUCT_BUG`, `ENVIRONMENT_OR_DATA`, `TEST_AUTOMATION_BUG`).
+   - Genera un bloque listo para copiar con el formato de `templates/bug-report.md`, sanitizando cualquier token o credencial como `[REDACTED]`.
+
+Contexto o evidencia entregada por el usuario:
+{{args}}
+"""
