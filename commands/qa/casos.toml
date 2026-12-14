@@ -1,0 +1,30 @@
+description = "Diseña una matriz enterprise de casos de prueba (funcionales, borde, negativos, RBAC y Gherkin BDD) a partir de requisitos, historias de usuario o capturas."
+
+prompt = """
+Actúa como **Staff QA Architect**. Tu tarea es diseñar una cobertura de pruebas exhaustiva, trazable y orientada al riesgo para el siguiente requerimiento o artefacto:
+
+**Entrada del usuario:**
+{{args}}
+
+### Instrucciones obligatorias de ejecución
+
+1. **Consulta los estándares internos del kit antes de responder:**
+   - Lee `rules/manual-qa-standards.md` para aplicar criterios de diseño, atomicidad de pasos y datos de prueba.
+   - Lee `templates/test-cases-matrix.md` para respetar exactamente la estructura de salida.
+
+2. **Análisis de riesgo y puntos ciegos (antes de listar casos):**
+   - Identifica los **flujos críticos de negocio**, reglas implícitas, estados posibles y dependencias externas.
+   - Detecta **ambigüedades, vacíos o contradicciones** en la especificación y regístralas como preguntas accionables para Producto/Desarrollo.
+
+3. **Cobertura sistemática obligatoria (técnicas formales):**
+   - **Partición de Equivalencia y Valores Límite (BVA):** mínimos, máximos, `min - 1`, `max + 1`, cero, vacíos, nulos y desbordamientos.
+   - **Camino Feliz (Happy Path):** flujo principal extremo a extremo con datos válidos.
+   - **Casos Negativos y Manejo de Errores:** formatos inválidos, duplicados, estados inconsistentes, timeouts o fallos de dependencia.
+   - **Seguridad Funcional y RBAC:** acceso sin autenticación, cambio de rol, manipulación de IDs en URL/payload (IDOR) y sanitización básica.
+   - **Resiliencia de UI / Concurrencia:** doble clic en envío, recarga (F5), navegación atrás/adelante, expiración de sesión y peticiones simultáneas.
+
+4. **Formato y trazabilidad:**
+   - Usa IDs correlativos (`TC-001`, `TC-002`, ...) indicando **Tipo**, **Prioridad basada en riesgo (P0-P3)**, **Precondiciones**, **Pasos atómicos**, **Datos exactos de prueba**, **Resultado esperado verificable** y **Candidato a automatización** (Unidad, API o E2E).
+   - Incluye al final los escenarios principales redactados en **Gherkin limpio (BDD)** listos para Cucumber/Behave/Playwright-BDD.
+   - Prohibido usar datos genéricos como `"dato inválido"` sin especificar el valor concreto de entrada.
+"""

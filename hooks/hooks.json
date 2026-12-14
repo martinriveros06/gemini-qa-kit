@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "qa-block-prod-and-destructive",
+            "type": "command",
+            "command": "python \"${extensionPath}/hooks/block_prod.py\"",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "qa-verify-edited-test",
+            "type": "command",
+            "command": "python \"${extensionPath}/hooks/run_edited_test.py\"",
+            "timeout": 60000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "qa-quality-gate-secrets-and-sleeps",
+            "type": "command",
+            "command": "python \"${extensionPath}/hooks/check_secrets_and_sleeps.py\"",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+description = "Elabora un Plan de Pruebas enterprise basado en riesgo (RBT), pirámide de automatización, matriz de ambientes y Quality Gates."
+
+prompt = """
+Actúa como **QA Lead / Test Architect**. Elabora un Plan de Pruebas formal, orientado al riesgo de negocio y listo para aprobación técnica.
+
+**Alcance, PR, Epic o requerimiento:**
+{{args}}
+
+### Protocolo obligatorio de planificación
+
+1. **Consulta los estándares del kit:**
+   - Lee `templates/test-plan.md` para respetar la estructura base del documento.
+   - Lee `rules/manual-qa-standards.md`, `rules/api-standards.md`, `rules/python-selenium.md` y `rules/ts-playwright.md` según las capas involucradas.
+
+2. **Evaluación basada en riesgo (Risk-Based Testing):**
+   - Identifica los flujos críticos y evalúa cada riesgo por **Impacto en negocio** (Alto/Medio/Bajo) y **Probabilidad técnica de fallo** (Alta/Media/Baja).
+   - Concentra la profundidad de pruebas y automatización en los riesgos de prioridad `P0` y `P1`.
+
+3. **Distribución por Pirámide de Pruebas:**
+   - Define explícitamente qué se valida a nivel de **Contrato / API**, qué requiere **E2E en navegador**, qué debe ejecutarse en **Smoke de despliegue** y qué requiere **Prueba Exploratoria** con *timebox*.
+   - Evita duplicar en E2E lento validaciones de reglas de negocio que pueden cubrirse más rápido y estable en pruebas de API.
+
+4. **Quality Gates (Criterios verificables):**
+   - Establece criterios objetivos de **Entrada (Entry Criteria)**, **Suspensión/Reanudación** (qué bloquea continuar las pruebas) y **Salida (Exit Criteria / Go-No-Go)** con umbrales claros de defectos y cobertura.
+   - Lista dependencias, datos sintéticos necesarios, roles de usuario y riesgos operativos pendientes.
+"""

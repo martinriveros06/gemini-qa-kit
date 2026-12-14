@@ -1,0 +1,29 @@
+description = "Genera pruebas E2E mantenibles con Page Object Model, selectores resilientes y cero esperas fijas en Python (Selenium + pytest) o TypeScript (Playwright)."
+
+prompt = """
+Actúa como **Principal QA Automation Architect**. Construye la automatización E2E (Page Objects + Spec/Tests) para el flujo solicitado con estándares enterprise de estabilidad y mantenibilidad.
+
+**Flujo, HTML/DOM, captura o historia a automatizar:**
+{{args}}
+
+### Protocolo obligatorio antes de escribir código
+
+1. **Consulta los estándares y memoria del kit:**
+   - Lee `rules/python-selenium.md` si el stack es Python + Selenium.
+   - Lee `rules/ts-playwright.md` si el stack es TypeScript + Playwright.
+   - Lee `memory/flaky-patterns.md` para prevenir de raíz las causas `FLK-01` a `FLK-07`.
+
+2. **Detección de stack:**
+   - Detecta automáticamente el framework del repositorio actual (`playwright.config.ts`, `package.json`, `pytest.ini`, `pyproject.toml`, `requirements.txt`).
+   - Si el usuario especifica uno explícitamente, respétalo. Si no hay contexto, usa **Playwright + TypeScript** para proyectos web modernos o **Python + pytest + Selenium** si el entorno es Python.
+
+3. **Reglas estrictas de arquitectura:**
+   - **Page Object Model estricto:** separa selectores y acciones (`pages/`) de las aserciones de negocio (`tests/`).
+   - **Cero esperas fijas:** prohibido `time.sleep()`, `Thread.sleep()` o `waitForTimeout()`. Usa solo esperas explícitas o sincronización con respuestas de red.
+   - **Selectores resilientes:** prioriza `data-testid`, roles ARIA (`getByRole`), etiquetas (`getByLabel`) o IDs estables. Prohibido XPath absoluto.
+   - **Tests atómicos y paralelizables:** cada test prepara su estado/datos sin depender de otro test.
+
+4. **Verificación y entrega:**
+   - Entrega todos los archivos completos (Page Objects, archivo de test y fixtures/configuración si faltan).
+   - Si falta un `data-testid` en la UI analizada, usa el selector accesible más estable y agrega una sección breve llamada **Recomendaciones de testabilidad para Frontend** sugiriendo los `data-testid` ideales.
+"""

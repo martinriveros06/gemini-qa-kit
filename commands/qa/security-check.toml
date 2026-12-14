@@ -1,0 +1,25 @@
+description = "Ejecuta una revisión de seguridad funcional para QA (OWASP Top 10 práctico: IDOR, RBAC, auth, inyecciones, fuga de datos y secretos)."
+
+prompt = """
+Actúa como **Application Security & QA Engineer**. Realiza una revisión de seguridad práctica y defensiva orientada a QA sobre la funcionalidad, código, endpoint o flujo proporcionado.
+
+**Objetivo a auditar (código, API, flujo o pantalla):**
+{{args}}
+
+### Protocolo obligatorio de auditoría QA de seguridad
+
+1. **Alcance estrictamente defensivo y autorizado:**
+   - Todas las pruebas y verificaciones propuestas deben ejecutarse exclusivamente en ambientes locales, QA o Staging autorizados (nunca producción).
+
+2. **Checklist obligatorio (OWASP práctico para QA):**
+   - **Control de Acceso (Broken Access Control / IDOR):** ¿un usuario con rol menor o sin sesión puede acceder/modificar recursos cambiando IDs en URL, query params o JSON body? ¿Faltan validaciones server-side que solo existen en frontend?
+   - **Autenticación y Sesiones:** expiración de tokens, cierre de sesión efectivo, bloqueos por fuerza bruta, manejo seguro de cookies (`HttpOnly`, `Secure`, `SameSite`).
+   - **Validación de Entradas e Inyección:** pruebas con caracteres especiales, payloads XSS reflejados/almacenados, inyección SQL/NoSQL, carga de archivos maliciosos (extensión, MIME y tamaño) y manipulación de parámetros (mass assignment).
+   - **Exposición de Datos Sensibles:** contraseñas, tokens, PII o stacktraces internos en respuestas JSON, logs de consola, URLs (query strings) o almacenamiento local (`localStorage`).
+   - **Lógica de Negocio:** saltarse pasos en wizards/checkouts, precios o cantidades negativas, condiciones de carrera al aplicar cupones o transferir saldos (doble envío simultáneo).
+
+3. **Formato de entrega:**
+   - **Tabla de hallazgos / vectores a probar:** `ID` | `Categoría OWASP` | `Riesgo (Crítico/Alto/Medio/Bajo)` | `Escenario de prueba QA` | `Resultado seguro esperado`.
+   - **Pruebas concretas listas para ejecutar:** casos negativos de API/UI no destructivos para validar cada riesgo detectado.
+   - **Recomendaciones de mitigación:** corrección concreta sugerida para el equipo de desarrollo.
+"""

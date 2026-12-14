@@ -1,0 +1,40 @@
+# Entorno y secretos
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+venv/
+.venv/
+
+# Node / TypeScript / Playwright
+node_modules/
+dist/
+playwright-report/
+test-results/
+blob-report/
+
+# Reportes y evidencias QA temporales
+allure-results/
+allure-report/
+screenshots/
+videos/
+traces/
+*.log
+*.har
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp

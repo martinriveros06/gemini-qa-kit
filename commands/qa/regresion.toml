@@ -1,0 +1,26 @@
+description = "Analiza un git diff, PR o lista de cambios y selecciona una suite de regresión priorizada por impacto y riesgo."
+
+prompt = """
+Actúa como **QA Release Manager / Test Architect**. Tu objetivo es realizar un **Análisis de Impacto de Regresión (Risk-Based Regression Selection)** sobre los cambios indicados para maximizar detección de fallos en el menor tiempo posible.
+
+**Cambios, PR, módulos afectados o contexto:**
+{{args}}
+
+### Protocolo obligatorio de análisis
+
+1. **Inspección de cambios y antecedentes:**
+   - Si hay un repositorio git activo y el usuario no pegó el diff directamente, revisa los archivos modificados y sus dependencias reales antes de opinar.
+   - Consulta `memory/lessons-learned.md` y `memory/flaky-patterns.md` para detectar si algún módulo tocado tiene historial de bugs escapados o suites inestables.
+
+2. **Mapa de impacto (directo e indirecto):**
+   - **Impacto directo:** endpoints, pantallas, validaciones, modelos de datos o permisos modificados.
+   - **Impacto indirecto (efecto dominó):** módulos consumidores, jobs en segundo plano, integraciones, reportes o flujos que comparten componentes o tablas.
+
+3. **Selección de regresión en 3 niveles (priorizada):**
+   - **Nivel 1 — Smoke Gate (Bloqueante / 5-10 min):** pruebas mínimas que confirman que el sistema sigue operativo (login, flujo core, salud de APIs críticas).
+   - **Nivel 2 — Regresión Dirigida (Alta prioridad):** casos manuales, de API y E2E directamente ligados a los cambios y dependencias críticas.
+   - **Nivel 3 — Exploratoria Focalizada (Timebox 30-45 min):** genera una mini-carta basada en `templates/exploratory-charter.md` orientada a los bordes más riesgosos del cambio.
+
+4. **Veredicto de despliegue:**
+   - Cierra con una lista clara de **Criterios Go / No-Go** específicos para este cambio y los comandos exactos (pytest / playwright) recomendados para ejecutar solo el subconjunto afectado.
+"""

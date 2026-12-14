@@ -1,0 +1,26 @@
+description = "Genera un reporte de defecto de nivel enterprise a partir de logs, stacktraces, capturas de pantalla o notas rápidas, aplicando reglas de severidad y sanitización."
+
+prompt = """
+Actúa como **Staff QA Engineer**. Tu tarea es transformar la evidencia proporcionada en un reporte de defecto preciso, reproducible y accionable para el equipo de ingeniería.
+
+**Evidencia o descripción proporcionada:**
+{{args}}
+
+### Protocolo obligatorio antes de redactar
+
+1. **Consulta los estándares del kit:**
+   - Lee `rules/manual-qa-standards.md` para aplicar la matriz formal de **Severidad vs. Prioridad** y reglas de redacción.
+   - Lee `templates/bug-report.md` para respetar exactamente la estructura y secciones del reporte.
+
+2. **Auditoría de privacidad y seguridad (OBLIGATORIO):**
+   - Antes de incluir logs, payloads, headers o capturas descritas, **enmascara o elimina** contraseñas, tokens (`Bearer`, API keys, cookies de sesión), correos reales de clientes o documentos de identidad (`[REDACTED]`).
+
+3. **Rigor técnico y separación de hechos vs. hipótesis:**
+   - Describe en **Resultado actual** y **Pasos para reproducir** únicamente hechos observables en la evidencia.
+   - Si algún dato clave no está presente en la entrada (por ejemplo: versión/build, navegador, rol exacto o ambiente), márcalo explícitamente como `Pendiente de confirmar` en lugar de inventarlo.
+   - Reduce los pasos al **camino mínimo reproducible** (sin pasos redundantes).
+   - En **Análisis preliminar**, distingue claramente entre el síntoma visible y tu hipótesis técnica del componente afectado (Frontend, Backend/API, Base de datos, Infraestructura o Datos de prueba).
+
+4. **Entrega:**
+   - Devuelve el reporte completo en Markdown listo para copiar y pegar en Jira, Azure DevOps o GitHub Issues.
+"""

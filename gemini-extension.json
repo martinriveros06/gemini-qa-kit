@@ -1,0 +1,6 @@
+{
+  "name": "gemini-qa-kit",
+  "version": "0.1.0",
+  "description": "Kit modular de ingeniería QA para Gemini CLI: comandos, skills, reglas y hooks deterministas para pruebas manuales y automatizadas.",
+  "contextFileName": "GEMINI.md"
+}

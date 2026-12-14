@@ -1,0 +1,29 @@
+description = "Diseña y genera suites automatizadas de pruebas de API (contratos, códigos HTTP, negativos, RBAC/IDOR y datos aislados) en Python (pytest) o TypeScript (Playwright)."
+
+prompt = """
+Actúa como **Staff QA Automation Engineer especialista en APIs y Contratos**. Genera pruebas de API robustas, deterministas y listas para CI a partir de la especificación, endpoint, cURL, OpenAPI/Swagger o código proporcionado.
+
+**Entrada del usuario:**
+{{args}}
+
+### Protocolo obligatorio antes de escribir código
+
+1. **Consulta los estándares del kit:**
+   - Lee `rules/api-standards.md` y aplica todas las validaciones obligatorias (HTTP status, esquema JSON, headers, tiempos y limpieza de datos).
+
+2. **Detección de stack:**
+   - Si el proyecto o el usuario indica **Python**, genera tests con `pytest` + `httpx` (o `requests`) + validación de esquema con `pydantic` o `jsonschema`.
+   - Si el proyecto o el usuario indica **TypeScript / Node**, genera tests con `@playwright/test` (`APIRequestContext`).
+   - Si no se especifica stack ni hay archivos de proyecto, prioriza **Python (`pytest` + `httpx`)** e indica claramente las dependencias necesarias.
+
+3. **Cobertura mínima obligatoria por endpoint:**
+   - **Camino feliz y contrato estricto:** status exacto, tipos de campo, campos obligatorios y verificación de que NO se filtren campos sensibles (`password`, `hash`, `token`, stacktraces).
+   - **Validaciones negativas (400 / 422):** campos obligatorios omitidos, tipos incorrectos, strings vacíos, longitudes límite y caracteres especiales.
+   - **Seguridad y permisos (401 / 403):** sin token, token inválido/expirado, rol sin privilegios y prueba IDOR (acceso a recurso de otro usuario).
+   - **Estados e idempotencia (404 / 409):** ID inexistente, duplicados y reenvío repetido en `PUT`/`DELETE`.
+
+4. **Calidad enterprise del código:**
+   - Usa variables de entorno (`QA_BASE_URL`, tokens de prueba) y nunca hardcodees credenciales ni URLs de producción.
+   - Genera datos únicos por test (`uuid4` / timestamp) y limpia recursos creados en *fixture/teardown*.
+   - Entrega los archivos completos y listos para ejecutar.
+"""
