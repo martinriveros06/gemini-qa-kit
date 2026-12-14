@@ -1,4 +1,5 @@
 {
+  "_comment": "Copia los servidores que necesites dentro de ~/.gemini/settings.json bajo la clave 'mcpServers'. Mantén 'trust': false para aprobar acciones sensibles.",
   "mcpServers": {
     "playwright": {
       "command": "npx",
@@ -27,14 +28,14 @@
       },
       "trust": false
     },
-    "jira-atlassian": {
+    "jira": {
       "command": "uvx",
       "args": [
         "mcp-atlassian"
       ],
       "env": {
-        "JIRA_URL": "${JIRA_BASE_URL}",
-        "JIRA_USERNAME": "${JIRA_EMAIL}",
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_USERNAME}",
         "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
       },
       "trust": false

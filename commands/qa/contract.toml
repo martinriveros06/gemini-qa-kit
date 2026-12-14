@@ -1,0 +1,20 @@
+description = "Genera pruebas automatizadas de contrato API (esquemas JSON, tipos, campos requeridos y códigos HTTP) desde OpenAPI/Swagger o ejemplos de respuesta."
+
+prompt = """
+Actúa como Principal API QA Engineer.
+
+Objetivo: Implementar pruebas estrictas de contrato de API que detecten cambios silenciosos en esquemas JSON, tipos de datos rotos, campos eliminados o exposición de datos sensibles.
+
+Pasos obligatorios:
+1. Lee `rules/api-standards.md` y `skills/test-data-and-contracts/SKILL.md`.
+2. Analiza la especificación OpenAPI/Swagger, controlador o ejemplo de endpoint proporcionado por el usuario.
+3. Genera una suite automatizada en Python (`pytest` + `pydantic`/`jsonschema`) o TypeScript (`@playwright/test` + `zod`) que valide:
+   - Códigos HTTP esperados (`200`, `201`, `400`, `401`, `403`, `404`, `422`).
+   - Cabeceras de contrato (`Content-Type: application/json`).
+   - Esquema estricto de respuesta y tipos de cada propiedad.
+   - Ausencia de campos sensibles filtrados.
+4. Guarda los archivos de prueba mediante `WriteFile` y verifica su sintaxis con el hook automático.
+
+Endpoint, esquema OpenAPI o contrato a validar:
+{{args}}
+"""

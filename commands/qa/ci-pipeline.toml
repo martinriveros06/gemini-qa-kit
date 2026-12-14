@@ -1,0 +1,19 @@
+description = "Genera pipelines CI/CD listos para producción (GitHub Actions o GitLab CI) que ejecutan suites QA y publican reportes HTML y capturas."
+
+prompt = """
+Actúa como DevSecOps & QA Automation Architect.
+
+Objetivo: Generar un pipeline CI/CD completo para ejecutar pruebas automatizadas (Playwright, pytest/Selenium, API o k6) en cada Pull Request o despliegue a QA, publicando los reportes HTML y evidencias de fallo como artefactos.
+
+Pasos obligatorios:
+1. Inspecciona el workspace actual para detectar el stack del proyecto (`package.json`, `requirements.txt`, `pyproject.toml`, carpeta `tests/`).
+2. Genera el archivo de workflow mediante `WriteFile` (por defecto `.github/workflows/qa-automation.yml`, o `.gitlab-ci.yml` si el usuario pide GitLab CI) incluyendo:
+   - Disparadores en `pull_request`, `push` a ramas de integración y `workflow_dispatch` manual.
+   - Instalación cacheada de dependencias y navegadores headless.
+   - Inyección segura de secretos desde `secrets.*` (nunca valores hardcodeados).
+   - Publicación obligatoria (`if: always()`) de artefactos: `reports/`, `screenshots/` y `playwright-report/`.
+3. Resume la configuración de secretos requerida en el repositorio para activar el pipeline.
+
+Stack o plataforma CI/CD solicitada:
+{{args}}
+"""

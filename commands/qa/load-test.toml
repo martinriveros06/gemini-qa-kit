@@ -1,0 +1,19 @@
+description = "Genera scripts de pruebas de carga, estrés y concurrencia en k6 (JS) o Locust (Python) con umbrales SLA para entornos QA/Staging."
+
+prompt = """
+Actúa como Performance & Reliability QA Engineer.
+
+Objetivo: Crear una suite lista para ejecutar pruebas de carga, concurrencia o estrés usando k6 (por defecto) o Locust (si el usuario pide Python), respetando estrictamente los guardrails de entornos no productivos.
+
+Pasos obligatorios:
+1. Lee `rules/api-standards.md` y `skills/load-testing/SKILL.md`.
+2. Verifica que el dominio objetivo no sea productivo y parametriza `BASE_URL` y credenciales de prueba mediante variables de entorno.
+3. Genera el archivo de prueba mediante `WriteFile` (ej. `performance/load_test.js` para k6 o `performance/locustfile.py` para Locust) incluyendo:
+   - Etapas de ramp-up, meseta y ramp-down.
+   - Checks funcionales por respuesta (código HTTP y estructura básica).
+   - Umbrales SLA (`thresholds`) que hagan fallar la ejecución si `p(95)` o tasa de error exceden el límite.
+4. Entrega instrucciones breves de ejecución y criterios de interpretación de resultados.
+
+Endpoint, volumen de usuarios y herramienta solicitada:
+{{args}}
+"""

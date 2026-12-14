@@ -55,3 +55,5 @@ Para cualquier tarea de QA, sigue esta secuencia:
 - Lee siempre `rules/reporting-standards.md` antes de ejecutar comandos de análisis o reporte.
 - Para `/qa:casos`, `/qa:bug`, `/qa:triage`, `/qa:test-plan`, `/qa:regresion`, `/qa:security-check` y `/qa:auditar-red`, **guarda el reporte completo en `reports/<nombre>-YYYYMMDD-HHMM.md`** mediante `WriteFile`.
 - **Nunca vuelques el reporte extenso en la terminal**: muestra en pantalla únicamente un resumen ejecutivo (máximo 10 líneas) junto con las rutas de los archivos `.md` y `.html` generados.
+## Plantillas Corporativas de Matriz QA
+- Cuando el usuario entregue una matriz de empresa (`.xlsx`, `.csv` o `.md`) o invoque `/qa:matriz-empresa`, aplica `rules/company-matrix-adapter.md`: extrae los encabezados exactos con `scripts/export_company_matrix.py`, llena cada columna sin modificar la estructura de la empresa y entrega tanto el reporte `.md`/`.html` como el `.csv` listo para Excel en `reports/`.

@@ -45,13 +45,21 @@ class TestKitStructure(unittest.TestCase):
 
     def test_all_qa_commands_are_valid_toml(self) -> None:
         expected = {
+            "a11y-perf.toml",
             "api-tests.toml",
             "auditar-red.toml",
             "bug.toml",
             "casos.toml",
+            "ci-pipeline.toml",
+            "contract.toml",
+            "diff-review.toml",
             "e2e.toml",
+            "heal.toml",
+            "load-test.toml",
+            "matriz-empresa.toml",
             "regresion.toml",
             "security-check.toml",
+            "test-data.toml",
             "test-plan.toml",
             "triage.toml",
         }
@@ -67,7 +75,7 @@ class TestKitStructure(unittest.TestCase):
 
     def test_all_skills_have_valid_frontmatter(self) -> None:
         skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-        self.assertGreaterEqual(len(skills), 8)
+        self.assertGreaterEqual(len(skills), 12)
 
         for skill_file in skills:
             with self.subTest(skill=skill_file.parent.name):
@@ -77,7 +85,7 @@ class TestKitStructure(unittest.TestCase):
                 self.assertIn("description:", content[:500])
 
     def test_rules_templates_and_memory_are_populated(self) -> None:
-        for folder, min_count in (("rules", 4), ("templates", 4), ("memory", 2)):
+        for folder, min_count in (("rules", 6), ("templates", 4), ("memory", 2)):
             md_files = sorted((ROOT / folder).glob("*.md"))
             self.assertGreaterEqual(len(md_files), min_count)
             for md in md_files:
@@ -87,7 +95,7 @@ class TestKitStructure(unittest.TestCase):
     def test_all_python_scripts_compile(self) -> None:
         py_files = [
             *sorted((ROOT / "hooks").glob("*.py")),
-            ROOT / "scripts" / "doctor.py",
+            *sorted((ROOT / "scripts").glob("*.py")),
         ]
         for script in py_files:
             with self.subTest(script=str(script.relative_to(ROOT))):
