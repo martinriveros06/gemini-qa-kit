@@ -1,0 +1,24 @@
+description = "Actualiza la memoria viva de reglas de negocio (business-rules/), detecta casos/tests obsoletos por cambios de alcance y redacta el mensaje de confirmación para Dev/UI/PO."
+
+prompt = """
+Actúa como Staff QA Lead especialista en control de cambios y gobernanza de requerimientos.
+
+Objetivo: Registrar o actualizar las reglas de negocio vigentes de un módulo en `business-rules/<modulo>.md`, detectar qué casos de prueba o scripts del workspace quedaron obsoletos tras el cambio de alcance y generar un reporte ejecutivo + mensaje de confirmación para el equipo.
+
+Pasos obligatorios:
+1. Lee `rules/business-rules-governance.md`, `skills/spec-drift-governance/SKILL.md` y `rules/reporting-standards.md`.
+2. Identifica el módulo y revisa si existe `business-rules/<modulo-slug>.md` en el workspace actual.
+3. Crea o actualiza `business-rules/<modulo-slug>.md` con `WriteFile`:
+   - Numera todas las reglas vigentes (`RN-001`, `RN-002`, ...).
+   - Registra el cambio en la tabla de **Historial de Cambios de Alcance** con fecha, origen y detalle exacto de qué cambió respecto a la versión anterior.
+4. Inspecciona `reports/` y carpetas de pruebas (`tests/`, `pages/`, `specs/`) en el workspace para listar qué casos de prueba o scripts quedaron en estado `OBSOLETO`, `ACTUALIZAR` o `NUEVO`.
+5. Guarda el reporte ejecutivo en Markdown en `reports/qa-sync-reglas-YYYYMMDD-HHMM.md` (el hook compilará automáticamente el `.html`; prohibido crear `.html` manualmente), incluyendo:
+   - Encabezado de control y veredicto de impacto.
+   - Tabla de reglas nuevas/modificadas (`Antes` vs. `Ahora`).
+   - Matriz de impacto sobre casos de prueba y automatización (`OBSOLETO` / `ACTUALIZAR` / `NUEVO`).
+   - Sección final `## Confirmación Rápida para Equipo (Copiar y pegar en Teams / Slack / WhatsApp)` lista para enviar a Dev, UI y PO.
+6. No vuelques el reporte completo en la terminal: responde solo con un Resumen Ejecutivo Senior QA (máximo 10 líneas) y las rutas exactas de `business-rules/...`, `.md` y `.html`.
+
+Módulo, reglas o cambio de alcance reportado por el usuario:
+{{args}}
+"""

@@ -53,12 +53,14 @@ class TestKitStructure(unittest.TestCase):
             "ci-pipeline.toml",
             "contract.toml",
             "diff-review.toml",
+            "drift-check.toml",
             "e2e.toml",
             "heal.toml",
             "load-test.toml",
             "matriz-empresa.toml",
             "regresion.toml",
             "security-check.toml",
+            "sync-reglas.toml",
             "test-data.toml",
             "test-plan.toml",
             "triage.toml",
@@ -75,7 +77,7 @@ class TestKitStructure(unittest.TestCase):
 
     def test_all_skills_have_valid_frontmatter(self) -> None:
         skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-        self.assertGreaterEqual(len(skills), 12)
+        self.assertGreaterEqual(len(skills), 13)
 
         for skill_file in skills:
             with self.subTest(skill=skill_file.parent.name):
@@ -85,7 +87,7 @@ class TestKitStructure(unittest.TestCase):
                 self.assertIn("description:", content[:500])
 
     def test_rules_templates_and_memory_are_populated(self) -> None:
-        for folder, min_count in (("rules", 6), ("templates", 4), ("memory", 2)):
+        for folder, min_count in (("rules", 7), ("templates", 4), ("memory", 2)):
             md_files = sorted((ROOT / folder).glob("*.md"))
             self.assertGreaterEqual(len(md_files), min_count)
             for md in md_files:

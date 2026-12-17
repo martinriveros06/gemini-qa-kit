@@ -1,0 +1,27 @@
+description = "Detecta cambios silenciosos (SCOPE_DRIFT) comparando las reglas de negocio guardadas en business-rules/ contra la UI real (Playwright MCP), código (git diff) o cambios reportados por UI/Dev."
+
+prompt = """
+Actúa como Principal QA Architect especialista en detección de desalineaciones de alcance (Spec Drift) y prevención de falsos verdes.
+
+Objetivo: Contrastar las reglas de negocio vigentes del módulo contra la implementación real (UI en vivo vía Playwright MCP, `git diff` o comportamiento reportado) para cazar cambios silenciosos antes de certificar un pase.
+
+Pasos obligatorios:
+1. Lee `rules/business-rules-governance.md`, `skills/spec-drift-governance/SKILL.md` y `rules/reporting-standards.md`.
+2. Busca y lee la regla base del módulo en `business-rules/` dentro del workspace (si el usuario dio reglas explícitas en el prompt, úsalas como línea base e indícalo).
+3. Inspecciona la implementación real disponible:
+   - Si el usuario proporcionó una URL y el servidor `playwright` MCP está activo, abre la URL (en modo solo lectura si es sitio público/producción), inspecciona el árbol de elementos con `browser_snapshot`, valida textos/botones/flujos y cierra el navegador con `browser_close`.
+   - Si el workspace es un repositorio Git, revisa cambios recientes con `git status` / `git diff` (solo lectura).
+   - Si el usuario describió lo que implementó UI/Dev, compáralo regla por regla contra `business-rules/`.
+4. Por cada regla (`RN-xxx`), clasifica el estado en:
+   - `ALINEADO`
+   - `SCOPE_DRIFT` (detallando: qué decía la regla, qué hace realmente la UI/código, por qué esto generaría un falso verde y qué casos de prueba quedan `OBSOLETO` o `ACTUALIZAR`).
+5. Guarda el informe completo únicamente en Markdown en `reports/qa-drift-check-YYYYMMDD-HHMM.md` (el hook compilará el `.html` automáticamente; prohibido crear `.html` manualmente), incluyendo:
+   - Veredicto de certificación (`APROBADO`, `PENDIENTE DE ALINEACIÓN` o `BLOQUEADO POR SCOPE_DRIFT`).
+   - Tabla comparativa `ID Regla | Regla Documentada | Comportamiento Real Observado | Estado | Riesgo de Falso Verde`.
+   - Acciones requeridas en casos de prueba y automatización.
+   - Sección final `## Confirmación Rápida para Equipo (Copiar y pegar en Teams / Slack / WhatsApp)` lista para mandar a Dev, UI y PO.
+6. En la terminal entrega únicamente el Resumen Ejecutivo Senior QA (máximo 10 líneas) y las rutas exactas del `.md` y `.html`.
+
+Módulo, URL o evidencia de implementación a contrastar:
+{{args}}
+"""

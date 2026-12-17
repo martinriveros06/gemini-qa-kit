@@ -57,3 +57,7 @@ Para cualquier tarea de QA, sigue esta secuencia:
 - **Nunca vuelques el reporte extenso en la terminal**: muestra en pantalla únicamente un resumen ejecutivo (máximo 10 líneas) junto con las rutas de los archivos `.md` y `.html` generados.
 ## Plantillas Corporativas de Matriz QA
 - Cuando el usuario entregue una matriz de empresa (`.xlsx`, `.csv` o `.md`) o invoque `/qa:matriz-empresa`, aplica `rules/company-matrix-adapter.md`: extrae los encabezados exactos con `scripts/export_company_matrix.py`, llena cada columna sin modificar la estructura de la empresa y entrega tanto el reporte `.md`/`.html` como el `.csv` listo para Excel en `reports/`.
+## Gobernanza de Reglas de Negocio y Scope Drift
+- Consulta siempre `business-rules/` en el workspace activo si existe antes de diseñar casos o certificar un módulo.
+- Usa `/qa:sync-reglas` para versionar cambios de alcance y marcar casos/scripts `OBSOLETOS`, y `/qa:drift-check` para detectar cambios silenciosos (`SCOPE_DRIFT`) entre reglas y UI/código.
+- Incluye siempre el bloque **Confirmación Rápida para Equipo** (Teams/Slack/WhatsApp) cuando existan cambios o ambigüedades de reglas de negocio.

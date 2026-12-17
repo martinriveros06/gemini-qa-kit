@@ -13,10 +13,10 @@ from datetime import datetime
 from pathlib import Path
 
 BADGE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\b(P0|CR[ÍI]TICA|CRITICAL|PRODUCT_BUG|FAIL|FAILED|500|502|503|504)\b", re.I), "badge-critical"),
-    (re.compile(r"\b(P1|ALTA|HIGH|MAJOR|401|403|404|409|422)\b", re.I), "badge-high"),
+    (re.compile(r"\b(P0|CR[ÍI]TICA|CRITICAL|PRODUCT_BUG|SCOPE_DRIFT|OBSOLETO|BLOQUEADO|FAIL|FAILED|500|502|503|504)\b", re.I), "badge-critical"),
+    (re.compile(r"\b(P1|ALTA|HIGH|MAJOR|ACTUALIZAR|401|403|404|409|422)\b", re.I), "badge-high"),
     (re.compile(r"\b(P2|MEDIA|MEDIUM|MINOR|ENVIRONMENT_OR_DATA|TEST_AUTOMATION_BUG)\b", re.I), "badge-medium"),
-    (re.compile(r"\b(P3|BAJA|LOW|PASS|PASSED|OK|OPERATIVO|200|201)\b", re.I), "badge-ok"),
+    (re.compile(r"\b(P3|BAJA|LOW|PASS|PASSED|OK|OPERATIVO|ALINEADO|VIGENTE|200|201)\b", re.I), "badge-ok"),
 ]
 
 
@@ -160,7 +160,7 @@ def extract_kpis(md_text: str) -> dict[str, int]:
     p2_cells = len(re.findall(r"\|\s*(?:P2|Media)\s*(?=\|)", md_text, re.I))
 
     if p0_cells == 0 and p1_cells == 0 and p2_cells == 0:
-        p0_cells = len(re.findall(r"\b(?:500|502|503|504|PRODUCT_BUG)\b", md_text, re.I))
+        p0_cells = len(re.findall(r"\b(?:500|502|503|504|PRODUCT_BUG|SCOPE_DRIFT|OBSOLETO)\b", md_text, re.I))
         p1_cells = len(re.findall(r"\b(?:401|403|404|409|422)\b", md_text, re.I))
         p2_cells = len(re.findall(r"\b(?:ENVIRONMENT_OR_DATA|TEST_AUTOMATION_BUG)\b", md_text, re.I))
 
