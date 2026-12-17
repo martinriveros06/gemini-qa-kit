@@ -16,7 +16,7 @@ BADGE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b(P0|CR[ÍI]TICA|CRITICAL|PRODUCT_BUG|FAIL|FAILED|500|502|503|504)\b", re.I), "badge-critical"),
     (re.compile(r"\b(P1|ALTA|HIGH|MAJOR|401|403|404|409|422)\b", re.I), "badge-high"),
     (re.compile(r"\b(P2|MEDIA|MEDIUM|MINOR|ENVIRONMENT_OR_DATA|TEST_AUTOMATION_BUG)\b", re.I), "badge-medium"),
-    (re.compile(r"\b(P3|BAJA|LOW|PASS|PASSED|OK|200|201)\b", re.I), "badge-ok"),
+    (re.compile(r"\b(P3|BAJA|LOW|PASS|PASSED|OK|OPERATIVO|200|201)\b", re.I), "badge-ok"),
 ]
 
 
@@ -288,15 +288,15 @@ def build_executive_html(md_path: Path) -> Path:
       text-align: left;
       padding: 10px 12px;
       font-weight: 600;
-      white-space: nowrap;
     }}
     td {{
       border: 1px solid var(--border);
       padding: 9px 12px;
       vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }}
     td:first-child {{
-      white-space: nowrap;
       font-weight: 600;
     }}
     tr:nth-child(even) td {{ background: #f8fafc; }}
@@ -339,10 +339,19 @@ def build_executive_html(md_path: Path) -> Path:
     .badge-high {{ background: #fef3c7; color: #92400e; }}
     .badge-medium {{ background: #dbeafe; color: #1e40af; }}
     .badge-ok {{ background: #dcfce7; color: #166534; }}
+    @page {{
+      size: A4 landscape;
+      margin: 12mm;
+    }}
     @media print {{
-      body {{ background: #fff; }}
+      body {{ background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
       .btn-print {{ display: none; }}
-      .sheet {{ box-shadow: none; border: none; padding: 0; }}
+      .container {{ max-width: 100%; margin: 0; padding: 0; }}
+      .sheet {{ box-shadow: none; border: none; padding: 8px 0; }}
+      .table-wrap {{ overflow: visible; }}
+      table {{ table-layout: fixed; width: 100%; font-size: 10.5px; }}
+      th, td {{ padding: 6px 7px; white-space: normal; overflow-wrap: break-word; word-break: break-word; }}
+      tr {{ break-inside: avoid; }}
     }}
   </style>
 </head>
@@ -429,7 +438,7 @@ def main() -> None:
         "hookSpecificOutput": {
             "additionalContext": (
                 f"[QA EXECUTIVE REPORT] Se compiló y abrió automáticamente en el navegador el reporte visual: {html_path}. "
-                "NO muestres código HTML ni vuelques el reporte en la terminal; responde solo con el resumen ejecutivo de máximo 8 líneas y las rutas de los archivos."
+                "NO crees otro archivo .html manualmente y NO vuelques el reporte en la terminal; responde solo con el resumen ejecutivo de máximo 8 líneas y las rutas de los archivos."
             )
         },
     }
